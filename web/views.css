@@ -1,0 +1,220 @@
+#views {
+  --title: #edf4ff;
+  --sub: #9baecb;
+  --mint: #60ebc1;
+  --border: #2a3952;
+  --surface: #131c2d;
+  --mono: Consolas, 'Courier New', monospace;
+  overflow: auto;
+  container-type: inline-size;
+  color: var(--title);
+  font: 14px/1.45 'Segoe UI', system-ui, sans-serif;
+  background-color: #0c111f;
+  background-image: radial-gradient(#253246 0.85px,transparent 1px);
+  background-size: 18px 18px;
+  color-scheme: dark;
+}
+#views * { box-sizing: border-box }
+#views [hidden] { display: none !important }
+#views .v-wrap { max-width: 1650px; margin: 0 auto; padding: clamp(16px,3cqw,50px) }
+#views .v-header, #views .v-tile-head, #views .v-tile-action, #views .v-name, #views .v-axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+#views .v-header { gap: 14px; flex-wrap: wrap; margin-bottom: 16px }
+#views :is(h2,h3) { text-align: left; margin: 0; color: var(--title); line-height: 1.25; font-weight: 650 }
+#views h2 { font-size: clamp(20px,2.2cqw,30px); letter-spacing: -.04em; margin-top: 2px }
+#views h3 { font-size: 16px; letter-spacing: -.02em }
+#views .v-label, #views .v-summary, #views .v-axis {
+  text-transform: uppercase;
+  font: 600 12px/1.5 var(--mono);
+  letter-spacing: .055em;
+  color: var(--sub);
+}
+#views .v-title { min-width: 0; overflow-wrap: anywhere }
+#views .v-title .v-label { color: var(--mint); letter-spacing: .13em }
+#views .v-small { font-size: 12px; color: var(--sub); margin-top: 3px }
+#views .v-summary { white-space: pre-wrap; font-weight: 400 }
+#views .v-cut { min-width: 0; flex: 1 }
+#views .v-ellipsis { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; min-width: 0 }
+#views .v-badge {
+  font: bold 11px/1.5 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  flex: none;
+}
+#views .v-badge::before { content: ''; width: 6px; height: 6px; background: currentColor; box-shadow: 0 0 10px color-mix(in srgb,currentColor 45%, transparent) }
+#views .v-empty { color: var(--sub); text-align:center; padding: 36px 0 }
+#views button {
+  color: inherit; border: 0; background: none; font: inherit; text-align: left; padding: 0; cursor: pointer; min-width: 0; width: auto;
+  height: auto; display: block; border-radius: 0; box-shadow: none; text-transform: none; margin: 0;
+}
+#views button:disabled { cursor: auto }
+#views :is(button,input):focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; z-index: 1 }
+#views .v-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end }
+#views .v-input, #views .v-toggle {
+  display: flex;
+  align-items: center;
+  color: var(--sub);
+  background: #0d1321;
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 7px;
+  height: 36px;
+}
+#views .v-input { font: inherit; font-size: 13px; color: var(--title); padding: 0 12px; width: 235px; max-width: 100% }
+#views .v-input::placeholder { color: var(--sub) }
+#views .v-toggle button { font: 600 12px 'Segoe UI', system-ui,sans-serif; color: var(--sub); border-radius: 5px; padding: 0 12px; height: 100%; text-align: center }
+#views .v-toggle button:hover { color: var(--title) }
+#views .v-toggle button[aria-pressed="true"] { background: #193b3c; color: var(--mint) }
+#views .v-campus {
+  display: grid;
+  gap: clamp(14px,1.6cqw,28px);
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,460px),1fr));
+}
+#views .v-tile, #views .v-node, #views .v-block, #views .v-figure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 0;
+  box-shadow: 0 3px 0 #070a1788;
+}
+#views .v-tile { overflow: hidden; transition: border-color .15s }
+#views .v-tile.v-current { border-color: #407e79 }
+#views .v-tile:hover { border-color: var(--mint); background: #19263a }
+#views .v-tile h3 { font-size: 19px; margin-top: 2px }
+#views .v-tile-head { padding: 14px 18px }
+#views .v-floor { width: 100%; height: auto; display: block; background: #090e1b; image-rendering: pixelated }
+#views .v-tile-meta { display: grid; grid-template-columns: repeat(4,1fr); margin: 12px 0 14px }
+#views .v-tile-meta > div { padding: 0 16px }
+#views .v-tile-meta > div + div { border-left: 1px solid var(--border) }
+#views .v-tile-meta strong { display: block; font: 600 20px/1.2 var(--mono) }
+#views .v-tile-meta > div:first-child strong, #views .v-arrow { color: var(--mint) }
+#views .v-tile-action { padding: 8px 16px; background: #0f1627; color: #bdcae1; font-size: 13px; border-top: 1px solid var(--border) }
+#views .v-arrow { font-size: 17px }
+#views .v-tree { margin-top: 20px }
+#views .v-tree > * + * { margin-top: 26px }
+#views .v-branch { grid-column: 1 / -1; position: relative; min-width: 0 }
+#views .v-children {
+  margin: 0 0 0 clamp(10px,2.5cqw,34px);
+  padding: 20px 0 0 clamp(12px,2.5cqw,34px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(255px,100%),1fr));
+  align-items: start;
+  gap: 14px clamp(12px,2.5cqw,34px);
+  border-left: 2px solid #3d526d;
+}
+#views .v-children > * { position:relative }
+#views .v-children > *::before {
+  content:'';
+  position:absolute;
+  left: calc(-1px - clamp(12px,2.5cqw,34px));
+  top: 36px;
+  width: clamp(12px,2.5cqw,34px);
+  height: 2px;
+  background: #3d526d;
+}
+#views .v-children > .v-branch { order: 1 }
+#views .v-children > .v-branch:has(> .v-children > .v-node:only-child) {
+  grid-column: auto;
+  order: 0;
+}
+#views .v-children > .v-branch > .v-children:has(> .v-node:only-child) { margin-left: 15px; padding-left: 12px }
+#views .v-children > .v-branch > .v-children > .v-node:only-child::before { left:-13px; width:12px }
+#views .v-branch > .v-node, #views .v-tree > .v-node { max-width: 355px; background: #19273a }
+#views .v-node:hover { border-color: #526783 }
+#views .v-node.v-context { background: #101929; border-style: dashed }
+#views .v-node.v-chosen { border-color: var(--mint); box-shadow: 0 0 0 2px #2d8d7652 }
+#views .v-node.v-chosen .v-name strong { color: var(--mint) }
+#views .v-branch:has(.v-node.v-chosen) > .v-node:not(.v-chosen) { border-color: #447d7b }
+#views .v-children:has(.v-node.v-chosen) { border-left-color: #448c88 }
+#views .v-node-main { width: 100%; padding: 12px 14px 10px; border-radius: 9px 9px 0 0 }
+#views .v-node-main:hover { background: #23314970 }
+#views .v-who { display: flex; align-items: center; gap: 10px }
+#views .v-portrait {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(0deg,#35415a 22%,#202d44 22%);
+  border: 1px solid #405570;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+#views .v-name strong { font-size: 15px }
+#views .v-activity { font-size: 13px; color: #c0cfe3; margin-top: 9px }
+#views .v-node-foot {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #0c1526aa;
+  padding: 0 12px;
+  border-top: 1px solid var(--border);
+  min-height: 33px;
+  font: 12px/1.3 var(--mono);
+  color: var(--sub);
+  border-radius: 0 0 9px 9px;
+}
+#views .v-link { padding: 7px 0; white-space: nowrap; color: #c1d2e7 }
+#views .v-link:hover { text-decoration: underline; color: white; text-underline-offset: 3px }
+#views .v-link.v-target { color: #ffe198 }
+#views .v-link.v-end { flex: none; color: var(--mint); margin-left: auto }
+#views .v-figures, #views .v-breakdowns { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px }
+#views .v-breakdowns { grid-template-columns: repeat(3,1fr) }
+#views .v-figure, #views .v-block { padding: clamp(14px,1.5cqw,22px) }
+#views .v-figure strong { display: block; font: 600 clamp(21px,2.5cqw,34px)/1.2 var(--mono); margin-top: 8px; letter-spacing: -.04em }
+#views .v-wrap > .v-block { margin: 14px 0 }
+#views .v-block .v-header { margin-bottom: 8px }
+#views .v-block > h3 { margin-bottom: 15px }
+#views .v-chart {
+  display: flex;
+  height: clamp(140px,19vh,260px);
+  border-bottom: 1px solid #435776;
+  margin: 16px 0 8px;
+  background: repeating-linear-gradient(to bottom,#2c394e 0 1px,transparent 1px 25%);
+}
+#views .v-bin { flex: 1; display:flex; justify-content:center; align-items:end; border-radius: 0 }
+#views .v-bin:not(:disabled):hover { background: #26384a; filter: brightness(1.23) }
+#views .v-bin::after { content:''; width: calc(100% - 2px); height:var(--height); background: linear-gradient(to bottom,var(--ink) 0 3px,color-mix(in srgb,var(--ink),#16263f 40%) 3px) }
+#views .v-axis { font-size: 11px; font-weight: 400 }
+#views .v-rank, #views .v-milestone {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) 5.2ch;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #c9d7ec;
+  min-height: 28px;
+}
+#views button.v-rank:hover, #views .v-milestone:hover { color: var(--mint); background: #203044 }
+#views .v-milestone { grid-template-columns: auto minmax(0,1fr) auto; min-height: 34px }
+#views .v-rank strong { text-align: right; font-family: var(--mono); font-weight: 500 }
+#views .v-bar { background: #21304a; height: 6px; border-radius: 2px; overflow: hidden }
+#views .v-bar::before { content:''; display:block; height: 100%; width: var(--width); background: var(--ink); min-width: 2px }
+@container (max-width: 1030px) {
+  #views .v-campus { grid-template-columns: repeat(auto-fill,minmax(min(100%,355px),1fr)) }
+  #views .v-breakdowns { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #views .v-breakdowns > :last-child { grid-column: 1/-1 }
+}
+@container (max-width: 730px) {
+  #views .v-controls { justify-content: flex-start }
+  #views .v-figures { grid-template-columns: repeat(2,1fr) }
+  #views .v-breakdowns { grid-template-columns: 1fr }
+  #views .v-toggle button { padding: 0 7px; font-size: 11px }
+  #views .v-summary { font-size: 11px }
+  #views .v-tile-meta > div { padding: 0 10px }
+  #views .v-tile-meta .v-label { font-size: 10px }
+}
+@container (max-width: 440px) {
+  #views .v-axis > :nth-child(2) { display: none }
+  #views .v-badge { white-space: normal; flex-shrink: 1; font-size: 10px }
+  #views .v-toggle { flex-wrap: wrap; height: auto }
+  #views .v-toggle button { min-height: 27px }
+}

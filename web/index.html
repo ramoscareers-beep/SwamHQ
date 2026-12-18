@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwamHQ · Agent office</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/views.css">
+<link rel="stylesheet" href="/inspect.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header id="header">
+  <div class="brand pywebview-drag-region"><img width="29" height="29" src="/icon.svg" alt=""><strong id="title">Swam<span>HQ</span></strong></div>
+  <button id="project" title="Switch projects" data-icon="folder">
+    <span class="projectLabel"><small id="projectProvider"></small><span id="projectName">Discovering…</span></span>
+    <i data-icon="down"></i>
+  </button>
+  <nav id="nav" aria-label="Views">
+    <button data-view="office" data-icon="office" title="Office"><span>Office</span></button>
+    <button data-view="hierarchy" data-icon="tree" title="Hierarchy"><span>Hierarchy</span></button>
+    <button data-view="campus" data-icon="campus" title="Campus"><span>Campus</span></button>
+    <button data-view="analytics" data-icon="chart" title="Analytics"><span>Analytics</span></button>
+  </nav>
+  <div class="tools">
+    <button id="health" data-icon="pulse" title="Integration health and data sources"><span>Sources</span></button>
+    <button id="sound" data-icon="mute" title="Enable sound"></button>
+    <button id="full" data-icon="expand" title="Fullscreen (F)"></button>
+    <button id="settings" data-icon="settings" title="Preferences and demo mode"></button>
+  </div>
+</header>
+<div id="strip">
+  <button id="monitor" title="Connection and monitoring status"><i class="led"></i><strong>LINKING</strong></button>
+  <button id="members" data-icon="users" title="Agent directory · filter or open an agent"><span id="roster">Agents</span></button>
+  <div id="stats"></div>
+  <button id="warnings" data-icon="warning" title="Alerts and possible conflicts"><span>Alerts</span></button>
+  <div id="officeTools">
+    <button id="links" data-icon="link" title="Relationships (hold Tab)"></button>
+    <button id="camera" data-icon="camera" title="Camera and department shortcuts"><span>Camera</span><i data-icon="down"></i></button>
+    <button id="minus" data-icon="minus" title="Zoom out"></button><button id="fit" title="Fit building (0)">100%</button><button id="plus" data-icon="plus" title="Zoom in"></button>
+  </div>
+</div>
+<main>
+  <section id="floor">
+    <canvas id="scene" aria-label="Live office. Select an agent to inspect. Double click to follow."></canvas>
+    <canvas id="map" title="Click to move the camera" width="192" height="104" hidden></canvas>
+    <div id="pins"></div>
+    <div id="empty" hidden>
+      <strong id="emptyStatus"></strong>
+      <p id="emptyIntro" hidden>SwamHQ looks for local Codex, Claude Code and Antigravity sessions. Explore the office with 18 simulated agents.</p>
+      <button id="reviewAgents" class="action" hidden>View agents</button>
+      <button id="tryDemo" class="action primary" data-icon="play" hidden>Try demo</button>
+      <button id="checkSources" class="action" hidden>Check sources</button>
+    </div>
+    <button id="restore" title="Return to controls" hidden>Exit cinema · Esc</button>
+  </section>
+  <section id="views" hidden></section>
+  <aside id="inspector" hidden></aside>
+</main>
+<footer>
+  <button id="play" data-icon="pause" title="Pause the viewer (Space)"></button>
+  <button id="back" data-icon="back" title="Rewind 30 seconds"></button>
+  <select id="speed" title="Replay speed" aria-label="Replay speed"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="50">50×</option></select>
+  <button id="range" title="Timeline range">15 min</button>
+  <div id="timeline">
+    <canvas id="marks"></canvas>
+    <input type="range" min="0" max="100000" value="100000" id="scrub" aria-label="Replay time">
+    <output id="hint" hidden></output>
+  </div>
+  <button id="jumps" data-icon="flag" title="Jump to event"></button>
+  <time id="time"></time>
+  <button id="live" title="Return to the latest events"><i class="led"></i><span>Live</span></button>
+</footer>
+<aside id="panel" hidden><div class="panelTitle"><h2></h2><button data-icon="close" id="closePanel" title="Close"></button></div><div id="panelBody"></div></aside>
+<dialog id="modal"><div class="panelTitle"><h2></h2><button data-icon="close" id="closeModal" title="Close dialog"></button></div><div id="modalBody"></div></dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>
